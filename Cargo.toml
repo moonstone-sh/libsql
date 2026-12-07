@@ -1,0 +1,26 @@
+[package]
+name = "libsql-lua"
+version = "0.1.0"
+edition = "2024"
+description = "libSQL binding for LuaJIT (Moonstone native module)"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+name = "libsql_native"
+path = "native/lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+# Local databases only: the "core" feature is the embedded engine, without the
+# remote/replication/sync stacks (and without Tokio or TLS).
+libsql = { version = "0.10", default-features = false, features = ["core"] }
+futures = { version = "0.3", default-features = false, features = ["executor"] }
+# "module": build a loadable Lua C module that takes the Lua C API from the host
+# interpreter instead of linking Lua (Moonstone's native-module model on ELF hosts).
+mlua = { version = "0.12", features = ["luajit", "module"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"

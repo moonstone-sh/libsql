@@ -1,0 +1,11 @@
+# Moonstone
+.moonstone/
+
+# Rust (Cargo.lock is committed: this crate builds a binary artifact)
+target/
+
+# LuaLS check output
+.luals/
+
+# OS
+.DS_Store

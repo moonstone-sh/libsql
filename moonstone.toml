@@ -1,0 +1,24 @@
+manifest_version = 2
+
+[package]
+name = "libsql"
+version = "0.1.0"
+kind = "lib"
+description = "Typed libSQL (SQLite fork) binding for LuaJIT, written in Rust"
+
+[interpreter]
+name = "luajit"
+version = "2.1"
+abi = "5.1"
+
+[scripts]
+build = "sh scripts/install-native.sh release"
+dev = "sh scripts/install-native.sh debug"
+test = "sh scripts/install-native.sh release && luajit tests/run.lua \"$@\""
+check = "${LUALS:-lua-language-server} --check . --checklevel=Information"
+
+[[registries]]
+name = "moonstone"
+resolver = "moonstone"
+url = "https://registry.moonstone.sh/registry/v0"
+priority = 0

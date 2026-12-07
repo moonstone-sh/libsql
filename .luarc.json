@@ -1,0 +1,21 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+  "runtime": {
+    "version": "LuaJIT",
+    "path": ["src/?.lua", "src/?/init.lua", "tests/?.lua"]
+  },
+  "workspace": {
+    "library": [
+      "types",
+      ".moonstone/env/share/lua/5.1"
+    ],
+    "checkThirdParty": false,
+    "useGitIgnore": false,
+    "ignoreDir": [
+      ".moonstone",
+      "target",
+      "native",
+      ".git"
+    ]
+  }
+}

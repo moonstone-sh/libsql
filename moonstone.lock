@@ -1,0 +1,24 @@
+lockfile_version = 3
+
+[[realization]]
+realization_hash = "b3:75b1f6ec9bb1682f10962118be7de0ad0a395d1f716bf86839b8660b2941587e"
+name = "moonstone/luajit"
+version = "2.1.1783773675"
+kind = "runtime"
+recipe_hash = "b3:ce4bb08af39c59b11fed05daaa2e9be11f386d409a450e465431fc3cdd0a19d4"
+artifact_hash = "b3:cffdbb86779e8a2c44ef9eeb93c24d616ef3f69d80b84c68d580bfa378123624"
+replay_mode = "artifact_only"
+runtime = "moonstone/luajit"
+lua_abi = "5.1"
+target = "x86_64-linux-gnu"
+constellation = "default"
+source_kind = "runtime"
+resolver = "moonstone"
+
+[[profile]]
+id = "x86_64-linux-gnu+moonstone/luajit+5.1"
+target = "x86_64-linux-gnu"
+runtime = "moonstone/luajit"
+lua_abi = "5.1"
+packages = [{ name = "moonstone/luajit", version = "2.1.1783773675", realization_hash = "b3:75b1f6ec9bb1682f10962118be7de0ad0a395d1f716bf86839b8660b2941587e" }]
+edges = []
