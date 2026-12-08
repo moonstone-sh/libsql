@@ -2,7 +2,7 @@ manifest_version = 2
 
 [package]
 name = "libsql"
-version = "0.1.0"
+version = "0.2.0"
 kind = "lib"
 description = "Typed libSQL (SQLite fork) binding for LuaJIT, written in Rust"
 
@@ -11,10 +11,16 @@ name = "luajit"
 version = "2.1"
 abi = "5.1"
 
+[provides]
+types = "types"
+
+[[build.lua_cmodule]]
+name = "libsql_native"
+builder = "cargo"
+
 [scripts]
-build = "sh scripts/install-native.sh release"
-dev = "sh scripts/install-native.sh debug"
-test = "sh scripts/install-native.sh release && luajit tests/run.lua \"$@\""
+test = "luajit tests/run.lua"
+package = "ballad play partiture.lua --"
 check = "${LUALS:-lua-language-server} --check . --checklevel=Information"
 
 [[registries]]
@@ -22,3 +28,9 @@ name = "moonstone"
 resolver = "moonstone"
 url = "https://registry.moonstone.sh/registry/v0"
 priority = 0
+
+[[dependencies]]
+name = "moonstone/ballad"
+constraint = "path:../ballad"
+registry = "path"
+role = "tool"
