@@ -55,7 +55,8 @@ NULL columns are absent. LuaJIT numbers are doubles, so integers above 2^53 come
 | `native/lib.rs` | the Rust module `libsql_native` ([mlua](https://github.com/mlua-rs/mlua) `module` mode) |
 | `src/libsql/init.lua` | the public Lua module |
 | `types/libsql_native.lua` | LuaCATS `---@meta` definitions (outside `src/` so they never shadow the native module) |
-| `scripts/install-native.sh` | builds with Cargo and copies the library into `.moonstone/env/lib/lua/5.1` |
+| `partiture.lua` | Ballad release: one registry artifact per target |
+| `scripts/cross-env.sh` | zig cc as the linker for Windows and macOS cross builds |
 | `tests/` | dependency-free spec runner and suite |
 
 The module does not link Lua: it takes the Lua C API from the host LuaJIT at load time, like every Moonstone
@@ -63,11 +64,25 @@ native module on ELF hosts. On macOS, `.cargo/config.toml` adds `-undefined dyna
 
 ## Develop
 
-Needs Moonstone, a Rust toolchain (`cargo`) and a C compiler (libSQL's engine is C).
+Needs Moonstone 0.9+, a Rust toolchain (`cargo`) and a C compiler (libSQL's engine is C).
 
 ```sh
-moon sync
-moon run test        # build (release), install into the env, run the specs
-moon run dev         # debug build into the env
+moon sync            # also builds libsql_native with cargo ([[build.lua_cmodule]])
+moon run test        # run the specs
 LUALS=/path/to/lua-language-server moon run check   # LuaLS diagnostics
 ```
+
+A project that depends on libsql (registry or `path:`) gets `libsql_native` built or downloaded for its target
+and the stubs under `.moonstone/env/share/types/libsql/`; add that directory to its `.luarc.json` library.
+
+## Release
+
+```sh
+moon run package                                     # host target
+. scripts/cross-env.sh                               # zig cc linkers for cross targets
+rustup target add x86_64-pc-windows-gnu aarch64-apple-darwin x86_64-apple-darwin
+moon run package -- x86_64-linux-gnu x86_64-windows-gnu aarch64-macos x86_64-macos
+```
+
+`dist/registry/libsql/` then holds `package.toml` (one `[[artifacts]]` per target), one archive per target and
+`publish.sh`. The Windows module imports `lua51.dll`, so it loads in a LuaJIT build that ships that DLL.

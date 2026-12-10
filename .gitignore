@@ -9,3 +9,7 @@ target/
 
 # OS
 .DS_Store
+
+# Ballad / release output
+.ballad/
+dist/
