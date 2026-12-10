@@ -31,6 +31,6 @@ priority = 0
 
 [[dependencies]]
 name = "moonstone/ballad"
-constraint = "path:../ballad"
-registry = "path"
+constraint = "^0.5.0"
+registry = "moonstone"
 role = "tool"
